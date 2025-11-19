@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sancii</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+body {
+margin: 0;
+height: 100vh;
+background: linear-gradient(135deg, #8e44ad, #ff69b4);
+display: flex;
+justify-content: center;
+align-items: center;
+overflow: hidden;
+font-family: 'Pacifico', cursive;
+color: white;
+}
+
+.container {
+position: relative;
+text-align: center;
+}
+
+.happy-birthday {
+font-size: 4rem;
+opacity: 0;
+transition: opacity 1s;
+}
+
+.cake {
+width: 200px;
+height: 120px;
+background: #ffb347;
+margin: 20px auto;
+border-radius: 0 0 20px 20px;
+position: relative;
+transform: translateY(100px);
+animation: cakeSlide 1s forwards 2.5s;
+}
+
+@keyframes cakeSlide { to { transform: translateY(0); } }
+
+.cream {
+width: 200px;
+height: 30px;
+background: #fff0f5;
+position: absolute;
+top: -30px;
+left: 0;
+border-radius: 50%/100%;
+transform: translateY(-100px);
+animation: creamDrop 1s forwards 3.5s;
+}
+
+@keyframes creamDrop { to { transform: translateY(0); } }
+
+.candle {
+width: 20px;
+height: 50px;
+background: #ff69b4;
+position: absolute;
+top: -50px;
+left: 90px;
+border-radius: 5px;
+transform: translateY(-100px);
+animation: candleDrop 1s forwards 4.5s;
+}
+
+@keyframes candleDrop { to { transform: translateY(0); } }
+
+.flame {
+width: 12px;
+height: 20px;
+background: radial-gradient(circle, #ffeb3b 0%, #ff4500 60%);
+position: absolute;
+top: -20px;
+left: 4px;
+border-radius: 50%;
+opacity: 0;
+animation: flameAppear 0.5s forwards 5.5s;
+}
+
+@keyframes flameAppear { to { opacity: 1; } }
+
+.btn {
+margin-top: 220px;
+padding: 10px 20px;
+font-size: 1.2rem;
+background: #ff69b4;
+border: none;
+border-radius: 10px;
+cursor: pointer;
+opacity: 0;
+animation: btnAppear 0.5s forwards 6.5s;
+pointer-events: none;
+}
+
+@keyframes btnAppear { to { opacity: 1; } }
+
+.signature {
+font-size: 2.5rem;
+margin-top: 20px;
+opacity: 0;
+animation: sigAppear 2s forwards 7s;
+}
+
+@keyframes sigAppear { to { opacity: 1; } }
+
+.sparkle { position: absolute; width: 6px; height: 6px; background: white; border-radius: 50%; opacity: 0; animation: sparkleAnim 1s infinite; }
+@keyframes sparkleAnim { 0% { transform: translate(0,0) scale(1); opacity:1; } 100% { transform: translate(calc(200px*var(--x)), calc(-100px*var(--y))) scale(0); opacity:0; } }
+
+.balloon { position: absolute; width: 40px; height: 60px; background: pink; border-radius: 50% 50% 50% 50%; left: 0; bottom: -60px; animation: rise 5s linear infinite; }
+@keyframes rise { to { transform: translateY(-600px); } }
+
+body::before {
+content: '';
+position: absolute;
+top:0;left:0;right:0;bottom:0;
+border: 5px solid #ff69b4;
+box-shadow: 0 0 30px #ff69b4, 0 0 60px #8e44ad;
+animation: neonGlow 2s infinite alternate;
+}
+
+@keyframes neonGlow { 0% { box-shadow:0 0 20px #ff69b4,0 0 40px #8e44ad; } 100% { box-shadow:0 0 40px #ff69b4,0 0 80px #8e44ad; } } </style>
+
+</head>
+<body>
+<div class="container">
+  <div class="happy-birthday">Happy Birthday!</div>
+  <div class="cake">
+    <div class="cream"></div>
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+  </div>
+  <button class="btn">Press</button>
+  <div class="signature">Happy Birthday Sancii</div>
+</div>
+
+<script>
+const btn = document.querySelector('.btn');
+const flame = document.querySelector('.flame');
+const happy = document.querySelector('.happy-birthday');
+
+// Enable button after animation
+btn.addEventListener('animationend', () => { btn.style.pointerEvents = 'auto'; });
+
+btn.addEventListener('click', () => {
+  // Toggle visibility of "Happy Birthday"
+  if(happy.style.opacity == 0) happy.style.opacity = 1;
+  else happy.style.opacity = 0;
+
+  // Also show candle flame if hidden
+  if(flame.style.opacity == 0) flame.style.opacity = 1;
+});
+
+for(let i=0;i<20;i++){
+  let sparkle = document.createElement('div');
+  sparkle.className='sparkle';
+  sparkle.style.setProperty('--x', Math.random());
+  sparkle.style.setProperty('--y', Math.random());
+  sparkle.style.left = Math.random()*window.innerWidth+'px';
+  sparkle.style.top = Math.random()*window.innerHeight+'px';
+  document.body.appendChild(sparkle);
+}
+
+for(let i=0;i<5;i++){
+  let balloon = document.createElement('div');
+  balloon.className='balloon';
+  balloon.style.background = i%2==0?'pink':'purple';
+  balloon.style.left = Math.random()*window.innerWidth+'px';
+  balloon.style.animationDelay = Math.random()*5+'s';
+  document.body.appendChild(balloon);
+}
+</script>
+
+</body>
+</html>
